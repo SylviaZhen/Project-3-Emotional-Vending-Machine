@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emotional Vending Machine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="paper-page">
+    <header class="topbar sketch-nav">
+      <a class="brand" href="index.html"><span class="heart-mark">♥</span> Emotional Vending Machine</a>
+      <nav class="nav">
+        <a class="active" href="index.html">home</a>
+        <a href="scan.html">scan</a>
+        <a href="products.html">outputs</a>
+        <a href="analysis.html">concept</a>
+        <a href="result.html">receipt</a>
+      </nav>
+    </header>
+
+    <main class="home-grid">
+      <section class="home-copy">
+        <p class="page-number">01 / HOME</p>
+        <h1 class="dream-title">Emotional<br>Vending<br>Machine</h1>
+        <p class="red-line">Spend emotion,<br>receive beauty.</p>
+        <p class="soft-copy">
+          A speculative shopping interface where feelings become currency and beautiful objects become temporary relief.
+        </p>
+
+        <a class="tape-button" href="scan.html" id="enterMachine">ENTER MACHINE <span>→</span></a>
+
+        <p class="accept-line">
+          We accept <span>sadness</span> / <span>loneliness</span> / <span>desire</span> / <span>insecurity</span> / <span>comparison fatigue</span>.
+        </p>
+      </section>
+
+      <section class="machine-zone" aria-label="hand drawn emotional vending machine">
+        <div class="side-note note-one">beauty is easier to buy than <u>healing</u>.</div>
+        <div class="side-note note-two">drag a feeling into the slot.</div>
+        <div class="machine-hint" id="machineHint">what are you willing to exchange?</div>
+
+        <div class="vending-machine refined-machine" id="vendingMachine">
+          <div class="machine-doodle star">✦</div>
+          <div class="machine-doodle arrow">take me home?</div>
+          <div class="machine-sign">EMOTIONAL<br>VENDING MACHINE <span>♥</span></div>
+          <div class="machine-window colorful-window">
+            <button class="machine-item refined-item" data-msg="security detected" data-product="hermes">
+              <span class="mini-svg mini-bag"></span><b>ORANGE BAG</b><small>38 sadness</small>
+            </button>
+            <button class="machine-item refined-item" data-msg="attachment detected" data-product="cartier">
+              <span class="mini-svg mini-ring"></span><b>LOVE RING</b><small>24 loneliness</small>
+            </button>
+            <button class="machine-item refined-item" data-msg="new face available" data-product="chanel">
+              <span class="mini-svg mini-pouch"></span><b>MAKEUP POUCH</b><small>18 insecurity</small>
+            </button>
+            <button class="machine-item refined-item" data-msg="voice replacement ready" data-product="dior">
+              <span class="mini-svg mini-lipstick"></span><b>LIPSTICK</b><small>12 silence</small>
+            </button>
+            <button class="machine-item refined-item" data-msg="memory activated" data-product="guerlain">
+              <span class="mini-svg mini-perfume"></span><b>PERFUME</b><small>16 fatigue</small>
+            </button>
+            <button class="machine-item refined-item" data-msg="apology pending" data-product="earrings">
+              <span class="mini-svg mini-earrings"></span><b>APOLOGY</b><small>20 forgiveness</small>
+            </button>
+          </div>
+          <div class="keypad">
+            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>*</span><span>0</span><span>#</span>
+          </div>
+          <div class="machine-screen" id="machineScreen">EMOTIONS ACCEPTED</div>
+          <div class="machine-slot droppable-slot" id="emotionSlot">DROP FEELING HERE</div>
+        </div>
+
+        <div class="drag-bank" aria-label="draggable feelings">
+          <button class="emotion-token" draggable="true" data-feeling="loneliness">loneliness</button>
+          <button class="emotion-token" draggable="true" data-feeling="comparison fatigue">comparison fatigue</button>
+          <button class="emotion-token" draggable="true" data-feeling="desire">desire</button>
+          <button class="emotion-token" draggable="true" data-feeling="insecurity">insecurity</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

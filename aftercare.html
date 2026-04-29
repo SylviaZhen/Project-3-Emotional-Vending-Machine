@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aftercare | Emotional Vending Machine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="paper-page">
+    <header class="topbar sketch-nav">
+      <a class="brand" href="index.html"><span class="heart-mark">♥</span> Emotional Vending Machine</a>
+      <nav class="nav"><a href="index.html">home</a><a href="scan.html">scan</a><a href="products.html">outputs</a><a href="analysis.html">concept</a><a href="result.html">receipt</a></nav>
+    </header>
+    <main class="aftercare-page">
+      <section>
+        <p class="page-number">05 / AFTERCARE</p>
+        <h1 class="small-title">How do you feel now?</h1>
+        <p class="soft-copy">The machine asks for feedback, not because it cares, but because feedback improves the loop.</p>
+        <div class="aftercare-buttons">
+          <button data-aftercare="better">better</button>
+          <button data-aftercare="same">same</button>
+          <button data-aftercare="worse">worse</button>
+        </div>
+        <div class="aftercare-response" id="aftercareResponse">Select one answer.</div>
+      </section>
+      <section class="anti-consumption-card">
+        <h2>Before another purchase:</h2>
+        <ul>
+          <li>Pause for 30 seconds.</li>
+          <li>Name the feeling before naming the product.</li>
+          <li>Ask: “Do I need this object, or do I need care?”</li>
+          <li>Try one non-shopping comfort first.</li>
+        </ul>
+        <p class="red-line smaller">You are not empty because you did not buy enough.</p>
+        <a class="tape-button dark hidden" href="final.html" id="finalBtn">FINAL MESSAGE →</a>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Receipt | Emotional Vending Machine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="paper-page">
+    <header class="topbar sketch-nav">
+      <a class="brand" href="index.html"><span class="heart-mark">♥</span> Emotional Vending Machine</a>
+      <nav class="nav">
+        <a href="index.html">home</a><a href="scan.html">scan</a><a href="products.html">outputs</a><a href="analysis.html">concept</a><a class="active" href="result.html">receipt</a>
+      </nav>
+    </header>
+
+    <main class="receipt-grid upgraded-receipt">
+      <section class="receipt-copy">
+        <p class="page-number">04 / RECEIPT</p>
+        <h1 class="small-title">Transaction complete.</h1>
+        <p class="red-line">Beauty was delivered.<br>Healing was not.</p>
+        <p class="soft-copy">The machine can soothe. It cannot solve.</p>
+      </section>
+
+      <section class="receipt-scene">
+        <div class="receipt-product-art" id="receiptArt"></div>
+        <div class="receipt-paper" id="receiptPaper">
+          <h2>EMOTIONAL VENDING MACHINE</h2>
+          <p class="receipt-dash">--------------------------------</p>
+          <div class="receipt-row"><span>ITEM PURCHASED:</span><strong id="rItem">Temporary Beauty</strong></div>
+          <div class="receipt-row"><span>PAYMENT:</span><strong id="rPayment">38 sadness</strong></div>
+          <div class="receipt-row"><span>DETECTED STATE:</span><strong id="rState">UNHAPPY</strong></div>
+          <div class="receipt-row"><span>REMAINING CAPACITY:</span><strong id="rCapacity">34%</strong></div>
+          <p class="receipt-dash">--------------------------------</p>
+          <p class="receipt-block">YOU PAID WITH:</p>
+          <ul id="paidList"><li>late-night loneliness</li></ul>
+          <p class="receipt-dash">--------------------------------</p>
+          <p id="rEffect">Temporary effect: You will feel chosen.</p>
+          <p class="warning-line" id="rWarning">A beautiful object can become a temporary bandage.</p>
+          <div class="barcode"></div>
+          <p class="receipt-thanks">Thank you for trusting the machine.</p>
+        </div>
+      </section>
+
+      <section class="remember-note">
+        <h3>REMEMBER:</h3>
+        <p>Real care happens outside the machine.</p>
+        <p>Before buying again, try one non-shopping action: text someone, take a walk, drink water, close the tab, or sit with the feeling for five minutes.</p>
+        <div class="receipt-actions">
+          <a class="tape-button dark" href="aftercare.html">AFTERCARE</a>
+          <a class="tape-button" href="products.html">BUY AGAIN</a>
+          <a class="tape-button" href="index.html" id="resetBtn">BACK HOME</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scan | Emotional Vending Machine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  <script src="https://unpkg.com/ml5@1/dist/ml5.min.js"></script>
+</head>
+<body>
+  <div class="paper-page">
+    <header class="topbar sketch-nav">
+      <a class="brand" href="index.html"><span class="heart-mark">♥</span> Emotional Vending Machine</a>
+      <nav class="nav">
+        <a href="index.html">home</a>
+        <a class="active" href="scan.html">scan</a>
+        <a href="products.html">outputs</a>
+        <a href="analysis.html">concept</a>
+        <a href="result.html">receipt</a>
+      </nav>
+    </header>
+
+    <main class="scan-grid refined-scan">
+      <section class="scan-camera-card">
+        <p class="page-number">02 / SCAN</p>
+        <h1 class="small-title">please face yourself.</h1>
+        <div class="portrait-frame live-frame">
+          <div id="canvasContainer" class="camera-canvas"></div>
+          <div class="drawn-face" id="fallbackFace">
+            <div class="face-oval"></div>
+            <div class="eye left"></div><div class="eye right"></div>
+            <div class="mouth"></div>
+          </div>
+          <div class="face-lines"><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="scan-corners"></div>
+          <div class="scan-red-line"></div>
+          <div class="scanning-dot" id="cameraStatus">● CAMERA LOADING...</div>
+        </div>
+        <p class="camera-note" id="cameraNote">Use Live Server or GitHub Pages. Browser camera usually will not open from a direct file:// link.</p>
+      </section>
+
+      <section class="scan-text-card">
+        <div class="scan-list" id="scanList">
+          <p>reading micro-expression...</p>
+          <p>checking loneliness...</p>
+          <p>comparing you to others...</p>
+          <p>detecting desire level...</p>
+          <p>pricing vulnerability...</p>
+          <p>calculating comfort dependency...</p>
+        </div>
+
+        <div class="emotion-dashboard">
+          <div><span>desire</span><b id="desireNum">--%</b><em><i id="desireBar"></i></em></div>
+          <div><span>loneliness</span><b id="lonelyNum">--%</b><em><i id="lonelyBar"></i></em></div>
+          <div><span>insecurity</span><b id="insecureNum">--%</b><em><i id="insecureBar"></i></em></div>
+          <div><span>fatigue</span><b id="fatigueNum">--%</b><em><i id="fatigueBar"></i></em></div>
+        </div>
+
+        <div class="result-paper">
+          <p class="label">RESULT</p>
+          <h2 id="scanResult">Waiting for your face...</h2>
+          <p id="scanDisclaimer">Facial expression is not emotional truth. The system still turns it into a shopping profile.</p>
+          <a class="tape-button dark" href="products.html" id="proceedBtn">PROCEED <span>→</span></a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    let faceMesh, video, faces = [];
+    let currentExpression = "NEUTRAL";
+    let smoothScores = { desire: 51, loneliness: 46, insecurity: 44, fatigue: 39 };
+    const history = [];
+
+    function preload(){
+      faceMesh = ml5.faceMesh({ maxFaces: 1, refineLandmarks: false, flipHorizontal: true });
+    }
+
+    function setup(){
+      const canvas = createCanvas(640, 480);
+      canvas.parent("canvasContainer");
+      video = createCapture(VIDEO, () => {
+        document.getElementById("cameraStatus").textContent = "● LIVE SCAN";
+        document.getElementById("cameraNote").textContent = "Move closer, face the light, and keep your face centered for a more stable scan.";
+        document.getElementById("fallbackFace").style.opacity = "0";
+      });
+      video.size(640, 480);
+      video.hide();
+      faceMesh.detectStart(video, gotFaces);
+    }
+
+    function gotFaces(results){ faces = results; }
+
+    function draw(){
+      background(246, 238, 224);
+      if(video) image(video, 0, 0, width, height);
+      drawOverlayFrame();
+      animateScanText();
+
+      if(faces.length > 0){
+        const face = faces[0];
+        drawKeypoints(face);
+        const reading = detectExpressionStable(face);
+        currentExpression = reading.expression;
+        updateScanUI(reading);
+        drawLabel(reading.expression);
+      } else {
+        drawLabel("SEARCHING...");
+      }
+    }
+
+    function drawKeypoints(face){
+      noStroke(); fill(255, 246, 225, 110);
+      for(let i = 0; i < face.keypoints.length; i += 3){
+        const p = face.keypoints[i]; circle(p.x, p.y, 2.3);
+      }
+    }
+
+    function drawOverlayFrame(){
+      noFill(); stroke(255, 246, 225, 210); strokeWeight(2);
+      rect(width*.29, height*.16, width*.42, height*.66, 120);
+      stroke(166, 51, 37, 220); strokeWeight(1.4);
+      const y = height * (.22 + .58 * ((sin(frameCount * .035) + 1)/2));
+      line(width*.1, y, width*.9, y);
+    }
+
+    function drawLabel(label){
+      fill(22,20,18,190); noStroke(); rect(16,16,245,54,14);
+      fill(255,246,225); textSize(22); textStyle(BOLD); textAlign(LEFT,CENTER); text(label,32,43);
+    }
+
+    function safe(pts, i){ return pts[i] || null; }
+    function d(a,b){ return dist(a.x,a.y,b.x,b.y); }
+
+    function detectExpressionStable(face){
+      const pts = face.keypoints;
+      const leftMouth=safe(pts,61), rightMouth=safe(pts,291), upperLip=safe(pts,13), lowerLip=safe(pts,14);
+      const leftBrow=safe(pts,105), rightBrow=safe(pts,334), leftEyeTop=safe(pts,159), rightEyeTop=safe(pts,386);
+      const leftCheek=safe(pts,234), rightCheek=safe(pts,454), chin=safe(pts,152), forehead=safe(pts,10);
+      if(!leftMouth||!rightMouth||!upperLip||!lowerLip||!leftBrow||!rightBrow||!leftEyeTop||!rightEyeTop||!leftCheek||!rightCheek||!chin||!forehead){
+        return { expression:"NEUTRAL", scores:smoothScores, confidence:0 };
+      }
+      const faceWidth = d(leftCheek,rightCheek);
+      const faceHeight = d(forehead,chin);
+      const mouthWidth = d(leftMouth,rightMouth);
+      const mouthOpen = d(upperLip,lowerLip);
+      const browRaise = (d(leftBrow,leftEyeTop)+d(rightBrow,rightEyeTop))/2;
+      const mouthOpenRatio = mouthOpen / mouthWidth;
+      const smileRatio = mouthWidth / faceWidth;
+      const browRatio = browRaise / faceHeight;
+      const tension = clamp01((0.39 - smileRatio) * 5);
+      const open = clamp01((mouthOpenRatio - .10) * 4);
+      const smile = clamp01((smileRatio - .36) * 5);
+      const brow = clamp01((browRatio - .055) * 7);
+
+      let expression = "NEUTRAL";
+      if(open > .55 && brow > .35) expression = "SURPRISED";
+      else if(smile > .45 && tension < .5) expression = "HAPPY";
+      else if(tension > .42 && open < .35) expression = "UNHAPPY";
+
+      history.push(expression); if(history.length > 12) history.shift();
+      const counts = history.reduce((acc,x)=>(acc[x]=(acc[x]||0)+1,acc),{});
+      expression = Object.entries(counts).sort((a,b)=>b[1]-a[1])[0][0];
+
+      const target = profileFromExpression(expression, { smile, open, brow, tension });
+      Object.keys(target).forEach(k => smoothScores[k] = Math.round(smoothScores[k]*0.9 + target[k]*0.1));
+      localStorage.setItem("detectedExpression", expression);
+      localStorage.setItem("emotionProfile", JSON.stringify(smoothScores));
+      localStorage.setItem("scanPoetic", poeticLine(expression));
+      return { expression, scores:smoothScores, confidence:Math.max(smile,open,brow,tension) };
+    }
+
+    function clamp01(n){ return Math.max(0, Math.min(1, n)); }
+    function profileFromExpression(expression, s){
+      const base = {
+        HAPPY:{desire:72, loneliness:24, insecurity:38, fatigue:31},
+        UNHAPPY:{desire:64, loneliness:84, insecurity:77, fatigue:69},
+        SURPRISED:{desire:61, loneliness:42, insecurity:58, fatigue:50},
+        NEUTRAL:{desire:51, loneliness:46, insecurity:44, fatigue:39}
+      }[expression] || {desire:51, loneliness:46, insecurity:44, fatigue:39};
+      return {
+        desire: Math.min(99, Math.round(base.desire + s.smile*7 + s.open*5)),
+        loneliness: Math.min(99, Math.round(base.loneliness + s.tension*8)),
+        insecurity: Math.min(99, Math.round(base.insecurity + s.tension*10 + s.brow*4)),
+        fatigue: Math.min(99, Math.round(base.fatigue + (1-s.smile)*5))
+      };
+    }
+    function poeticLine(expression){
+      return {HAPPY:"You want the feeling to stay.", UNHAPPY:"You seem easy to comfort.", SURPRISED:"Your body is still reacting.", NEUTRAL:"You are difficult to read, so the system guesses."}[expression] || "The system guesses.";
+    }
+    function updateScanUI(reading){
+      const s = reading.scores;
+      document.getElementById("scanResult").textContent = poeticLine(reading.expression);
+      [["desire",s.desire],["lonely",s.loneliness],["insecure",s.insecurity],["fatigue",s.fatigue]].forEach(([id,val])=>{
+        const n=document.getElementById(id+"Num"), b=document.getElementById(id+"Bar");
+        if(n)n.textContent=val+"%"; if(b)b.style.width=val+"%";
+      });
+    }
+    let scanIdx = 0, lastScanTick = 0;
+    function animateScanText(){
+      if(millis() - lastScanTick < 650) return;
+      lastScanTick = millis();
+      const lines = document.querySelectorAll("#scanList p");
+      lines.forEach(l=>l.classList.remove("active"));
+      if(lines[scanIdx % lines.length]) lines[scanIdx % lines.length].classList.add("active");
+      scanIdx++;
+    }
+  </script>
+</body>
+</html>

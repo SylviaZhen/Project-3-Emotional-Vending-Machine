@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Outputs | Emotional Vending Machine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="shop-vending-body">
+  <div class="paper-page one-screen-shop">
+    <header class="topbar sketch-nav compact-topbar">
+      <a class="brand" href="index.html"><span class="heart-mark">♥</span> Emotional Vending Machine</a>
+      <nav class="nav">
+        <a href="index.html">home</a>
+        <a href="scan.html">scan</a>
+        <a class="active" href="products.html">outputs</a>
+        <a href="result.html">receipt</a>
+      </nav>
+    </header>
+
+    <main class="vending-shop-page">
+      <section class="shop-side-panel">
+        <p class="page-number">03 / VENDING OUTPUTS</p>
+        <h1 class="shop-title-dream">Pick from the machine.</h1>
+        <p class="shop-desc" id="shopPoeticLine">The glass makes every feeling look purchasable.</p>
+
+        <div class="mini-emotion-dashboard">
+          <div class="dash-row"><span>desire</span><div class="dash-bar"><i id="desireBar"></i></div><strong id="desireValue">72%</strong></div>
+          <div class="dash-row"><span>loneliness</span><div class="dash-bar"><i id="lonelyBar"></i></div><strong id="lonelyValue">64%</strong></div>
+          <div class="dash-row"><span>insecurity</span><div class="dash-bar"><i id="insecurityBar"></i></div><strong id="insecurityValue">58%</strong></div>
+        </div>
+
+        <div class="capacity-strip compact-capacity">
+          <span>CAPACITY</span>
+          <div class="capacity-bar"><div id="capacityFill"></div></div>
+          <strong id="capacityText">72%</strong>
+          <p>Each selection spends a feeling.</p>
+        </div>
+
+        <div class="shop-instruction">
+          <span class="scribble-arrow">↘</span>
+          Click a shelf item. The machine will ask what you are really buying.
+        </div>
+      </section>
+
+      <section class="shop-machine-wrap">
+        <div class="shop-machine" id="shopMachine">
+          <div class="machine-marquee">
+            <span>EMOTIONAL RELIEF</span>
+            <small id="shopMachineScreen">SELECT AN OUTPUT</small>
+          </div>
+
+          <div class="glass-reflection"></div>
+
+          <div class="vending-shelf-grid" id="productGrid">
+            <article class="lux-card vending-product-cell" data-name="Hermès Birkin 25" data-cost="38" data-pay="sadness" data-effect="For the days you feel invisible. Carried by someone else's eyes, never your own.">
+              <span class="shelf-code">A1</span>
+              <div class="product-sketch bag"></div>
+              <h3>Hermès Birkin</h3>
+              <p>38 sadness</p>
+            </article>
+
+            <article class="lux-card vending-product-cell" data-name="Cartier Love Ring" data-cost="24" data-pay="loneliness" data-effect="For fingers that still remember being held.">
+              <span class="shelf-code">A2</span>
+              <div class="product-sketch ring"></div>
+              <h3>Cartier Ring</h3>
+              <p>24 loneliness</p>
+            </article>
+
+            <article class="lux-card vending-product-cell" data-name="Chanel Cosmetic Pouch" data-cost="18" data-pay="insecurity" data-effect="For rebuilding the face before leaving the room.">
+              <span class="shelf-code">B1</span>
+              <div class="product-sketch pouch"></div>
+              <h3>Chanel Pouch</h3>
+              <p>18 insecurity</p>
+            </article>
+
+            <article class="lux-card vending-product-cell" data-name="Dior Lipstick" data-cost="12" data-pay="silence" data-effect="To speak in another color when your real voice feels too small.">
+              <span class="shelf-code">B2</span>
+              <div class="product-sketch lipstick"></div>
+              <h3>Dior Lipstick</h3>
+              <p>12 silence</p>
+            </article>
+
+            <article class="lux-card vending-product-cell" data-name="Guerlain Perfume" data-cost="16" data-pay="fatigue" data-effect="A scent for becoming someone who never got tired.">
+              <span class="shelf-code">C1</span>
+              <div class="product-sketch perfume"></div>
+              <h3>Guerlain Perfume</h3>
+              <p>16 fatigue</p>
+            </article>
+
+            <article class="lux-card vending-product-cell" data-name="Apology Earrings" data-cost="20" data-pay="forgiveness" data-effect="Small shining objects for words that never arrived.">
+              <span class="shelf-code">C2</span>
+              <div class="product-sketch earrings"></div>
+              <h3>Apology Earrings</h3>
+              <p>20 forgiveness</p>
+            </article>
+          </div>
+
+          <div class="machine-bottom-panel">
+            <div class="coin-slot-shop">INSERT FEELING</div>
+            <div class="vending-buttons">
+              <button>A1</button><button>A2</button><button>B1</button><button>B2</button><button>C1</button><button>C2</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
